@@ -28,6 +28,10 @@ Zaynab Shahid owns `engine/` and `backend/`: the data structure that holds waiti
 - Hooks for the other modules: `/simulate`, `/bottleneck` and `/followups` use `simulator/` and `planning/` as soon as they exist, and fall back to the mocks until then.
 - One command start up and 188 automated tests.
 
+**Report and presentation**
+- The report section for the queue engine and backend: the introduction to the project, the system architecture, the binary heap with its complexity analysis, the benchmark graph, the five scheduling strategies with a worked example, the exchange argument proofs for shortest job first and Smith's rule, the starvation problem and the aging bound, and a closing chapter that leads into the simulator. It is 14 pages including the cover page left blank for the group cover.
+- An interactive presentation for the same part, with a title slide for the whole project and eight slides: a clickable architecture diagram, a live heap visualiser, an interactive benchmark, a strategy playground, the exchange argument you can click through, a starvation and aging simulation, and a full demo of the token desk, triage, doctor panel and hall screen. The demo runs on a copy of the engine in the browser and can also connect to the real backend.
+
 **Definition of done**
 
 | Requirement | Status |
