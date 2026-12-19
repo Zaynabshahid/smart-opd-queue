@@ -1,0 +1,165 @@
+# Smart OPD Queue System
+
+A smart queue for the outpatient department (OPD) of a government hospital in Pakistan.
+
+In a busy OPD, patients stand in separate lines for the parchi counter, the doctor, the lab and the pharmacy. Everyone is served in strict arrival order, so a serious case can wait behind a routine follow up, one doctor's room overflows while another sits empty, and nobody knows how long they will wait.
+
+This system gives every patient a token, lets a triage nurse set the urgency, and lets the doctor press **Call next**. A scheduling engine, built on a binary heap written from scratch, decides who goes in. The waiting hall screen updates the instant a patient is called.
+
+The nurse decides how urgent a patient is. The software only orders the queue.
+
+This repository holds the queue engine and the backend. The simulator, the planning algorithms and the screens plug into it (see [Working with the other modules](#working-with-the-other-modules)).
+
+## Run it
+
+Python 3.10 or newer.
+
+```
+pip install -r requirements.txt
+python -m backend
+```
+
+The server starts on http://127.0.0.1:8000. Interactive API documentation is at http://127.0.0.1:8000/docs.
+
+Options: `--port`, `--host`, `--strategy` (one of the five below) and `--db`. The same can be set with the environment variables `OPD_PORT`, `OPD_HOST`, `OPD_STRATEGY`, `OPD_AGING_MINUTES` and `OPD_DB`. Data is kept in `data/opd.sqlite3`, created on first start.
+
+Run the tests and the benchmark:
+
+```
+python -m pytest
+python -m engine.benchmark
+```
+
+## Layout
+
+```
+engine/            heap, scheduling strategies, benchmark
+  heap.py          binary min heap, written from scratch
+  schedulers.py    the five strategies and make_scheduler
+  benchmark.py     heap vs unsorted list vs sorted array
+  benchmarks/      benchmark.png and results.csv
+  tests/
+backend/           FastAPI application, SQLite storage, WebSockets
+  routers/         one file per group of endpoints
+  tests/
+shared/            data classes and mock stand ins used by every module
+```
+
+## The engine
+
+### Binary heap
+
+`engine/heap.py` is a binary min heap stored in a flat list. It never imports `heapq`.
+
+| Operation | Cost |
+|---|---|
+| insert | O(log n) |
+| extract min | O(log n) |
+| peek | O(1) |
+| heapify (build from n items) | O(n) |
+| remove by id | O(log n) |
+
+Items with equal keys come out in the order they went in. The heap can also keep an index from item id to position, which is what lets the nurse change a waiting patient's level without rebuilding the queue.
+
+### Scheduling strategies
+
+All five follow the same interface and differ only in the key they sort by:
+
+```python
+from engine import make_scheduler
+
+scheduler = make_scheduler("priority_aging")   # fcfs | sjf | priority | priority_aging | smith
+scheduler.add(patient)
+scheduler.next_patient(now)    # a Patient, or None when the queue is empty
+scheduler.size()
+```
+
+| Strategy | Who goes next | Aim |
+|---|---|---|
+| `fcfs` | earliest arrival | arrival order |
+| `sjf` | shortest expected consult | lowest average wait |
+| `priority` | most urgent level, ties by arrival | urgent cases first |
+| `priority_aging` | urgent level, improved by time waited | urgent first, nobody starves |
+| `smith` | smallest consult time divided by weight | lowest weighted wait |
+
+**Aging.** A patient's effective priority is `priority - minutes waited / 30`, so a follow up (level 5) who has waited two hours ranks like a critical case. This looks like it needs the heap to be re-keyed every minute, but it does not. Writing `waited = now - arrival`,
+
+```
+priority - (now - arrival) / 30  =  (priority + arrival / 30) - now / 30
+```
+
+and the last term is the same for every patient. Ordering by effective priority at any moment is therefore the same as ordering by the fixed key `priority + arrival / 30`, which is computed once when the patient is added. Insert and extract stay O(log n) and no work is done as time passes. A patient of level `p` can only be overtaken by someone who arrives less than `(p - 1) * 30` minutes after them, so a follow up waits behind new arrivals for at most two hours.
+
+**Smith's rule** weights each triage level (16, 8, 4, 2, 1 from critical to follow up) and sorts by consult time divided by weight. Written this way it never divides by the consult time.
+
+The tests check SJF and Smith's rule against every possible ordering of small queues, and check the aging key against the time dependent formula at several moments.
+
+### Benchmark
+
+![Heap against an unsorted list and a sorted array](engine/benchmarks/benchmark.png)
+
+Per operation cost at 100 and at 100,000 items, in microseconds (full data in `engine/benchmarks/results.csv`):
+
+| | insert (100) | insert (100,000) | extract (100) | extract (100,000) |
+|---|---|---|---|---|
+| Binary heap | 1.2 | 1.6 | 2.2 | 9.7 |
+| Unsorted list | 0.08 | 0.24 | 2.0 | 1379 |
+| Sorted array | 0.33 | 18.4 | 0.15 | 0.19 |
+
+The unsorted list and the sorted array are each fast at one operation and slow at the other. The heap is the only one that stays fast at both. At 100 patients the three are close, and by 100,000 extracting from an unsorted list is about 140 times slower than from the heap.
+
+## The backend
+
+One FastAPI application with SQLite storage. The live queue is held in memory, one scheduler per department, and every change is saved first, so the queue is rebuilt after a restart. Only a token number, a name and a department are stored for each patient, with no medical history.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /tokens` | Issue a token. Body: `name`, `department`, optional `est_consult_mins` |
+| `GET /tokens/{token}` | Where a token is now: position and estimated wait |
+| `POST /triage/{id}` | Nurse sets `priority` (1 critical to 5 follow up). Can be changed until the patient is called |
+| `GET /doctors` | Doctors, rooms and current patient |
+| `POST /doctors/{id}/next` | Doctor calls the next patient and the previous one is marked done |
+| `GET /queue` | Full queue state: every department in call order, who is waiting for triage, doctors, totals |
+| `WS /ws/display` | Live feed for the waiting hall screen |
+| `POST /simulate` | Runs the simulator for one strategy or all five |
+| `GET /bottleneck` | Max flow and min cut of the hospital graph |
+| `POST /followups` | Plans follow up slots and saves the bookings |
+| `GET /followups` | Bookings saved today |
+| `GET /health` | Status, and which modules are real or mock |
+
+The `id` in `/triage/{id}` is the patient id returned when the token is issued. The token number is what is shown to the patient.
+
+Departments are `medicine`, `eye`, `children` and `gynaecology`, served by five doctors in rooms 1 to 5 (two in medicine). Doctors in the same department draw from one shared queue, so whichever is free first takes the next patient.
+
+**Estimated wait.** For every waiting patient the backend assigns the queue, in call order, to the doctor who becomes free soonest, using a heap of doctor free times. It is an estimate: a more urgent arrival can still move ahead.
+
+**Hall screen.** `/ws/display` sends a full `snapshot` as soon as a screen connects, so a late or reconnecting screen is correct immediately. After that it sends a message for every `token_issued`, `triaged`, `called` and `room_idle` event, each carrying the complete new state. For example:
+
+```json
+{
+  "type": "called",
+  "event": {"token": 142, "room": 3, "doctor": "Dr. Sana Malik", "department": "eye"},
+  "state": {
+    "rooms": [{"room": 3, "department": "eye", "doctor": "Dr. Sana Malik", "status": "busy", "token": 142}],
+    "next_up": {"eye": [{"token": 143, "est_wait_mins": 8.0}]},
+    "recent_calls": [{"token": 142, "room": 3}],
+    "awaiting_triage": 4
+  }
+}
+```
+
+The hall screen channel carries token numbers only, never names.
+
+## Working with the other modules
+
+`/simulate`, `/bottleneck` and `/followups` call functions owned by the other modules. When `simulator/` or `planning/` exists and defines them, they are used automatically. Until then the stand ins in `shared/mocks.py` answer, so the API always responds. `GET /health` shows which is in use.
+
+| Function | Module | Called with |
+|---|---|---|
+| `run_simulation(strategy, num_doctors, num_patients, seed)` | `simulator` | returns a metrics dict |
+| `find_bottleneck(stages, edges)` | `planning` | `stages`: `[{"name", "capacity"}]` in patients per hour, `edges`: `[[from, to]]`. Returns `{"max_flow", "cut_edges"}` |
+| `plan_followups(requests, free_slots, method)` | `planning` | `method` is `greedy` or `dp`. Returns a list of bookings |
+
+The hospital graph passed to `find_bottleneck` is built from the real doctors: each consult room handles `60 / average consult minutes` patients per hour. `GET /bottleneck` also accepts `parchi`, `triage`, `lab` and `pharmacy` as query parameters to try a different capacity.
+
+Schedulers from the engine are used everywhere with `from engine import make_scheduler`. Code that wants to start earlier can use `from shared.mocks import make_scheduler` and switch with that one line.

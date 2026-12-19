@@ -1,0 +1,8 @@
+# server
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
+# tests and the heap benchmark
+pytest>=8
+httpx>=0.26
+matplotlib>=3.8
