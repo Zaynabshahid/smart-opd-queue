@@ -10,6 +10,35 @@ The nurse decides how urgent a patient is. The software only orders the queue.
 
 This repository holds the queue engine and the backend. The simulator, the planning algorithms and the screens plug into it (see [Working with the other modules](#working-with-the-other-modules)).
 
+## Member 1: queue engine and backend
+
+Member 1 owns `engine/` and `backend/`: the data structure that holds waiting patients, the rules that decide who goes next, and the server that connects every other module to the screens.
+
+**Algorithms**
+- A binary min heap written from scratch, with insert, extract min, peek, heapify and removal by id, and unit tests for each.
+- Five scheduling strategies behind one `Scheduler` interface: FCFS, SJF, priority, priority with aging, and Smith's rule.
+- The aging rule, kept at O(log n) per operation by turning the time dependent priority into a fixed heap key (derivation below).
+- A benchmark of the heap against an unsorted list and a sorted array from 100 to 100,000 patients, plotted against O(log n), O(n) and O(1).
+
+**System**
+- Every endpoint in the API table, backed by SQLite for patients, doctors, tokens and follow up bookings.
+- The live queue held in memory through the `Scheduler` interface, one queue per department, rebuilt from the database after a restart.
+- A WebSocket feed so the waiting hall screen updates the moment a doctor presses Call next.
+- Estimated waiting time for every patient, worked out with a heap over the doctors' free times.
+- Hooks for the other modules: `/simulate`, `/bottleneck` and `/followups` use `simulator/` and `planning/` as soon as they exist, and fall back to the mocks until then.
+- One command start up and 188 automated tests.
+
+**Definition of done**
+
+| Requirement | Status |
+|---|---|
+| Heap passes unit tests for insert, extract, peek and heapify | Done |
+| `make_scheduler` works for all five strategies, with tests for each | Done |
+| Every endpoint in the table works | Done. `/simulate`, `/bottleneck` and `/followups` return the other members' results once their modules are merged, mock results before that |
+| Hall screen receives a live WebSocket update when a doctor calls the next patient | Done |
+| Project starts with one command | Done, see below |
+| Benchmark graph, proofs and architecture diagram in the report | Benchmark graph is generated. The report is written separately |
+
 ## Run it
 
 Python 3.10 or newer.
@@ -29,6 +58,28 @@ Run the tests and the benchmark:
 python -m pytest
 python -m engine.benchmark
 ```
+
+## Try it
+
+With the server running, open http://127.0.0.1:8000/docs. Every endpoint can be run from that page with the **Try it out** button.
+
+To watch the hall screen feed, open a second terminal and run
+
+```
+python -m websockets ws://127.0.0.1:8000/ws/display
+```
+
+It prints a snapshot straight away and then a message for every change. The walkthrough below assumes a fresh database. Data is kept between runs, so to start again from nothing, stop the server and delete the `data` folder.
+
+A short walkthrough in `/docs`:
+
+1. `POST /tokens` with `{"name": "Bilal", "department": "medicine"}`, then again with `"Noor"` and `"Hamza"`. Tokens 1, 2 and 3 are issued.
+2. `POST /triage/{patient_id}` with `{"priority": 5}` for Bilal (id 1), `{"priority": 1}` for Noor (id 2) and `{"priority": 3}` for Hamza (id 3).
+3. `GET /queue` shows them in call order: Noor, Hamza, Bilal, each with an estimated wait.
+4. `POST /doctors/1/next` three times. Noor is called first, then Hamza, then Bilal, and each call appears in the second terminal.
+5. `GET /bottleneck`, `POST /simulate` and `POST /followups` show the other modules' answers. `GET /health` says whether each is real or mock.
+
+To see how the strategies differ, stop the server and start it again with `python -m backend --strategy fcfs` (or `sjf`, `priority`, `smith`) and repeat the steps with the same patients.
 
 ## Layout
 
