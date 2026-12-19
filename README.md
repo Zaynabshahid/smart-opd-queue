@@ -10,9 +10,9 @@ The nurse decides how urgent a patient is. The software only orders the queue.
 
 This repository holds the queue engine and the backend. The simulator, the planning algorithms and the screens plug into it (see [Working with the other modules](#working-with-the-other-modules)).
 
-## Member 1: queue engine and backend
+## Zaynab Shahid: queue engine and backend
 
-Member 1 owns `engine/` and `backend/`: the data structure that holds waiting patients, the rules that decide who goes next, and the server that connects every other module to the screens.
+Zaynab Shahid owns `engine/` and `backend/`: the data structure that holds waiting patients, the rules that decide who goes next, and the server that connects every other module to the screens.
 
 **Algorithms**
 - A binary min heap written from scratch, with insert, extract min, peek, heapify and removal by id, and unit tests for each.
