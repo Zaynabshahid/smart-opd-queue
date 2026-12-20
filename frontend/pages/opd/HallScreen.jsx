@@ -14,6 +14,9 @@ const DEPT_UR = {
   gynaecology: "گائنی",
 };
 
+// How many next tokens to show per department.
+const NEXT_SHOWN = 5;
+
 function deptLabel(dept) {
   return { en: capitalise(dept), ur: DEPT_UR[dept] || "" };
 }
@@ -55,6 +58,25 @@ function Clock() {
   return <span className="hall-clock">{now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>;
 }
 
+// English as the main line, Urdu just below it, smaller and softer.
+function Bi({ en, ur, className = "" }) {
+  return (
+    <span className={"bi " + className}>
+      <span className="bi-en">{en}</span>
+      {ur && <span className="bi-ur urdu">{ur}</span>}
+    </span>
+  );
+}
+
+function SpeakerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="hall-speaker" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" />
+      <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function HallScreen() {
   const [state, setState] = useState(null);
   const [callout, setCallout] = useState(null);
@@ -79,63 +101,78 @@ export default function HallScreen() {
     return () => clearTimeout(id);
   }, [callout]);
 
-  const latest = callout || (state && state.recent_calls[0]) || null;
+  const rooms = state ? state.rooms : [];
+  // Up to 6 rooms sit in one row, more are split evenly over two rows.
+  const columns = rooms.length <= 6 ? Math.max(1, rooms.length) : Math.ceil(rooms.length / 2);
+  const waitingDepts = state ? Object.entries(state.next_up).filter(([, list]) => list.length > 0) : [];
 
   return (
-    <div className="hall">
+    <div className={"hall" + (callout ? " is-calling" : "")}>
       <header className="hall-top">
-        <div>
-          <div className="hall-title">Outpatient Department</div>
-          <div className="hall-title urdu">او پی ڈی · بیرونی مریضوں کا شعبہ</div>
+        <div className="hall-heading">
+          <Bi className="hall-title" en="Outpatient Department" ur="او پی ڈی · بیرونی مریضوں کا شعبہ" />
         </div>
         <div className="hall-top-right">
-          {!sound && (
+          {!sound ? (
             <button className="hall-sound" onClick={() => { setSound(true); chime(); }}>
-              🔔 Tap to turn on sound
+              <SpeakerIcon /> Tap to turn on sound
             </button>
+          ) : (
+            <span className="hall-sound-on" title="Sound is on" aria-label="Sound is on">
+              <SpeakerIcon />
+            </span>
           )}
-          <span className={"hall-link " + (connected ? "on" : "off")}>{connected ? "● Live" : "● Reconnecting…"}</span>
+          <span className={"hall-link " + (connected ? "on" : "off")}>
+            <span className="hall-link-dot" /> {connected ? "Live" : "Reconnecting…"}
+          </span>
           <Clock />
         </div>
       </header>
 
-      <section className={"hall-callout" + (callout ? " flash" : "")} key={callout ? callout.key : "idle"}>
-        {latest ? (
+      <section className={"hall-callout" + (callout ? " called flash" : " idle")} key={callout ? callout.key : "idle"}>
+        {callout ? (
           <>
-            <div className="callout-label">
-              Now calling <span className="urdu">اب باری ہے</span>
-            </div>
+            <Bi className="callout-label" en="Now calling" ur="اب باری ہے" />
             <div className="callout-main">
-              <span className="callout-word">Token <span className="urdu">ٹوکن</span></span>
-              <span className="callout-token">{latest.token}</span>
-              <span className="callout-arrow">→</span>
-              <span className="callout-word">Room <span className="urdu">کمرہ</span></span>
-              <span className="callout-room">{latest.room}</span>
+              <div className="callout-part">
+                <Bi className="callout-word" en="Token" ur="ٹوکن" />
+                <span className="callout-token">{callout.token}</span>
+              </div>
+              <span className="callout-arrow" aria-hidden="true">→</span>
+              <div className="callout-part">
+                <Bi className="callout-word" en="Room" ur="کمرہ" />
+                <span className="callout-room">{callout.room}</span>
+              </div>
             </div>
           </>
         ) : (
-          <div className="callout-label">
-            Please wait for your token number <span className="urdu">براہ کرم اپنے ٹوکن نمبر کا انتظار کریں</span>
-          </div>
+          <Bi className="callout-wait" en="Please wait for your token number" ur="براہ کرم اپنے ٹوکن نمبر کا انتظار کریں" />
         )}
       </section>
 
       {!state ? (
         <div className="hall-loading">Connecting to the OPD…</div>
       ) : (
-        <div className="hall-body">
-          <section className="hall-rooms">
-            {state.rooms.map((r) => {
+        <main className="hall-body">
+          <section className="hall-rooms" style={{ "--hall-cols": columns }}>
+            {rooms.map((r) => {
               const d = deptLabel(r.department);
+              const busy = r.status === "busy" && r.token != null;
               return (
-                <div className={"hall-room " + r.status} key={r.room}>
+                <div className={"hall-room " + (busy ? "busy" : "idle")} key={r.room}>
                   <div className="hall-room-head">
-                    <span>Room {r.room} <span className="urdu">کمرہ</span></span>
-                    <span>{d.en} <span className="urdu">{d.ur}</span></span>
+                    <Bi className="hall-room-no" en={`Room ${r.room}`} ur="کمرہ" />
+                    <Bi className="hall-room-dept" en={d.en} ur={d.ur} />
                   </div>
-                  <div className="hall-room-token">{r.token ?? "-"}</div>
-                  <div className="hall-room-status">
-                    {r.status === "busy" ? <>With doctor <span className="urdu">ڈاکٹر کے پاس</span></> : <>Free <span className="urdu">فارغ</span></>}
+                  <div className="hall-room-main">
+                    {busy ? (
+                      <>
+                        <span className="hall-room-token">{r.token}</span>
+                        <Bi className="hall-room-status" en="With doctor" ur="ڈاکٹر کے پاس" />
+                      </>
+                    ) : (
+                      <Bi className="hall-room-free" en="Free" ur="فارغ" />
+                    )}
                   </div>
                 </div>
               );
@@ -143,41 +180,63 @@ export default function HallScreen() {
           </section>
 
           <section className="hall-next">
-            <h2>Next <span className="urdu">اگلے مریض</span></h2>
-            <div className="hall-next-grid">
-              {Object.entries(state.next_up).map(([dept, list]) => {
-                const d = deptLabel(dept);
-                return (
-                  <div className="hall-dept" key={dept}>
-                    <div className="hall-dept-name">{d.en} <span className="urdu">{d.ur}</span></div>
-                    {list.length === 0 ? (
-                      <div className="hall-none">No one waiting</div>
-                    ) : (
-                      list.map((p) => (
-                        <div className="hall-next-row" key={p.token}>
-                          <span className="hall-next-token">{p.token}</span>
-                          <span className="hall-next-wait">~{mins(p.est_wait_mins)}</span>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                );
-              })}
+            <div className="hall-next-head">
+              <Bi className="hall-section-title" en="Next" ur="اگلے مریض" />
+              <Bi
+                className="hall-note"
+                en="Estimated times can change: urgent patients are seen first."
+                ur="اندازاً وقت بدل سکتا ہے، نازک مریض پہلے دیکھے جاتے ہیں"
+              />
             </div>
-            <div className="hall-foot">
-              <span>
-                Recently called <span className="urdu">حال ہی میں بلائے گئے</span>:{" "}
-                {state.recent_calls.length === 0 ? "-" : state.recent_calls.map((c) => `${c.token}→${c.room}`).join("   ")}
-              </span>
-              <span>
-                Waiting for triage <span className="urdu">نرس کے منتظر</span>: <strong>{state.awaiting_triage}</strong>
-              </span>
-            </div>
+            {waitingDepts.length === 0 ? (
+              <div className="hall-none">
+                <Bi en="No one is waiting right now" ur="اس وقت کوئی انتظار میں نہیں" />
+              </div>
+            ) : (
+              <div className="hall-next-grid">
+                {waitingDepts.map(([dept, list]) => {
+                  const d = deptLabel(dept);
+                  return (
+                    <div className="hall-dept" key={dept}>
+                      <Bi className="hall-dept-name" en={d.en} ur={d.ur} />
+                      <div className="hall-pills">
+                        {list.slice(0, NEXT_SHOWN).map((p) => (
+                          <span className="hall-pill" key={p.token}>
+                            <span className="hall-pill-token">{p.token}</span>
+                            <span className="hall-pill-wait">~{mins(p.est_wait_mins)}</span>
+                          </span>
+                        ))}
+                        {list.length > NEXT_SHOWN && <span className="hall-more">+{list.length - NEXT_SHOWN}</span>}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </section>
-        </div>
+        </main>
       )}
-      <footer className="hall-note">
-        Estimated times can change: urgent patients are seen first. <span className="urdu">اندازاً وقت بدل سکتا ہے، نازک مریض پہلے دیکھے جاتے ہیں</span>
+
+      <footer className="hall-foot">
+        <div className="hall-foot-item">
+          <Bi className="hall-foot-label" en="Recently called" ur="حال ہی میں بلائے گئے" />
+          <div className="hall-pills">
+            {!state || state.recent_calls.length === 0 ? (
+              <span className="hall-foot-empty">-</span>
+            ) : (
+              state.recent_calls.map((c, i) => (
+                <span className="hall-pill small" key={`${c.token}-${c.room}-${i}`}>
+                  <span className="hall-pill-token">{c.token}</span>
+                  <span className="hall-pill-wait">→ {c.room}</span>
+                </span>
+              ))
+            )}
+          </div>
+        </div>
+        <div className="hall-foot-item">
+          <Bi className="hall-foot-label" en="Waiting for triage" ur="نرس کے منتظر" />
+          <strong className="hall-foot-count">{state ? state.awaiting_triage : "-"}</strong>
+        </div>
       </footer>
     </div>
   );

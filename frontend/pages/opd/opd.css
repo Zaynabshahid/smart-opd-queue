@@ -69,62 +69,123 @@
 .next-row { background: var(--color-accent-soft); }
 .next-row:hover { background: var(--color-accent-soft); }
 
-/* ----- hall screen (TV) ----- */
+/* ----- hall screen (TV) -----
+   Sized from the screen (min of width and height), so the same layout fits
+   1920x1080, 1366x768 and 1280x720 with no scroll bars. Order of importance:
+   the called token, then the room tokens, then the next list. */
 .hall {
-  min-height: 100vh; background: var(--color-ink); color: var(--color-cream); display: flex; flex-direction: column;
-  padding: 1.5vw 2vw; gap: 1.2vw; font-size: clamp(14px, 1.15vw, 28px); font-family: var(--font-sans);
+  --hall-soft: rgba(244, 234, 213, 0.62);
+  --hall-faint: rgba(244, 234, 213, 0.1);
+  --hall-line: rgba(244, 234, 213, 0.14);
+  height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 1.1em;
+  padding: 1.3em 1.8em 1.1em;
+  background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans);
+  font-size: max(12px, min(1.12vw, 2vh)); line-height: 1.25;
 }
-.hall h2 { color: var(--color-cream); }
-.hall .urdu { font-size: 0.9em; opacity: 0.88; margin-inline-start: 0.35em; line-height: 1.7; }
-.hall-top { display: flex; justify-content: space-between; align-items: center; gap: 1em; flex-wrap: wrap; }
-.hall-title { font-family: var(--font-serif); font-size: 1.7em; font-weight: 600; }
-.hall-title.urdu { font-family: var(--font-urdu); font-size: 1.1em; margin: 0; }
-.hall-top-right { display: flex; align-items: center; gap: 1.2em; flex-wrap: wrap; }
-.hall-clock { font-size: 2.3em; font-weight: 800; font-variant-numeric: tabular-nums; }
-.hall-link { font-weight: 700; }
-.hall-link.on { color: var(--color-sage); }
+.hall .urdu { line-height: 1.75; }
+
+/* English on top, Urdu just below in a smaller, softer Nastaliq line */
+.bi { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.bi-en { font-weight: inherit; }
+.bi-ur { font-size: 0.7em; color: var(--hall-soft); font-weight: 400; margin-top: 0.1em; white-space: nowrap; }
+/* short labels: Urdu sits beside the English to save height */
+.callout-label, .hall-section-title, .hall-dept-name { flex-direction: row; align-items: center; gap: 0.7em; }
+.callout-label .bi-ur, .hall-section-title .bi-ur, .hall-dept-name .bi-ur { margin-top: 0; font-size: 0.8em; }
+
+/* header */
+.hall-top { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
+.hall-title .bi-en { font-family: var(--font-serif); font-size: 1.55em; font-weight: 600; letter-spacing: -0.01em; }
+.hall-title .bi-ur { font-size: 0.85em; }
+.hall-top-right { display: flex; align-items: center; gap: 1.1em; }
+.hall-clock { font-size: 2.3em; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hall-link { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.72em; font-weight: 600; color: var(--hall-soft); }
+.hall-link-dot { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--color-sage); }
+.hall-link.off .hall-link-dot { background: var(--color-warning); }
 .hall-link.off { color: var(--color-warning); }
+.hall-speaker { width: 1.15em; height: 1.15em; flex: none; }
 .hall-sound {
-  font: inherit; font-weight: 600; background: transparent; color: var(--color-cream);
-  border: 1.5px solid rgba(244, 234, 213, 0.5); border-radius: var(--radius-pill); padding: 0.45em 1em; cursor: pointer;
-  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+  font: inherit; font-size: 0.72em; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45em;
+  background: transparent; color: var(--hall-soft); border: 1px solid var(--hall-line); border-radius: var(--radius-pill);
+  padding: 0.35em 0.9em; cursor: pointer; transition: color var(--speed) var(--ease), border-color var(--speed) var(--ease);
 }
-.hall-sound:hover { background: rgba(244, 234, 213, 0.1); border-color: var(--color-cream); }
-.hall-callout {
-  background: var(--color-accent); color: var(--color-ink); border-radius: 18px; padding: 1.2em 2em; text-align: center;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+.hall-sound:hover { color: var(--color-cream); border-color: var(--hall-soft); }
+.hall-sound-on { display: inline-flex; color: var(--color-sage); font-size: 0.9em; }
+
+/* the call banner: a slim strip when idle, big and flashing on a call */
+.hall-callout { border-radius: 16px; text-align: center; }
+.hall-callout.idle {
+  padding: 0.55em 1.2em; background: rgba(201, 154, 75, 0.12); border: 1px solid rgba(201, 154, 75, 0.45);
+  color: var(--color-cream);
 }
-.hall-callout .urdu { opacity: 1; }
-.hall-callout.flash { animation: flash 1s ease-in-out 4; }
+.callout-wait { align-items: center; font-size: 1.05em; font-weight: 600; }
+.hall-callout.called {
+  padding: 0.6em 1.5em 0.7em; background: var(--color-accent); color: var(--color-ink);
+  box-shadow: 0 1em 3em rgba(0, 0, 0, 0.3); animation: callout-in 380ms var(--ease);
+}
+.hall-callout.called .bi-ur { color: rgba(31, 46, 44, 0.75); }
+.hall-callout.flash { animation: callout-in 380ms var(--ease), flash 1s ease-in-out 380ms 4; }
+@keyframes callout-in { from { transform: scale(0.96); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
 @keyframes flash { 0%, 100% { background: var(--color-accent); } 50% { background: var(--color-sand); } }
-.callout-label { font-size: 1.4em; font-weight: 700; }
-.callout-main { display: flex; justify-content: center; align-items: baseline; gap: 0.5em; flex-wrap: wrap; }
-.callout-word { font-size: 2.2em; font-weight: 600; }
-.callout-token, .callout-room { font-size: 6em; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-.callout-arrow { font-size: 4em; opacity: 0.75; }
-.hall-loading { text-align: center; font-size: 2em; opacity: 0.65; padding: 3em; }
-.hall-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2vw; flex: 1; }
-.hall-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); gap: 0.8vw; align-content: start; }
-.hall-room { background: rgba(244, 234, 213, 0.06); border: 1px solid rgba(244, 234, 213, 0.14); border-radius: 14px; padding: 0.8em 1em; }
-.hall-room.busy { border-color: var(--color-accent); background: rgba(201, 154, 75, 0.12); }
-.hall-room-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95em; opacity: 0.9; gap: 0.5em; flex-wrap: wrap; }
-.hall-room-token { font-size: 3.6em; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
-.hall-room.idle .hall-room-token { opacity: 0.55; }
-.hall-room-status { text-align: center; font-size: 0.9em; opacity: 0.75; }
-.hall-next { background: rgba(244, 234, 213, 0.06); border: 1px solid rgba(244, 234, 213, 0.1); border-radius: 14px; padding: 0.8em 1.2em; display: flex; flex-direction: column; }
-.hall-next h2 { font-size: 1.4em; margin-bottom: 0.5em; }
-.hall-next-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); gap: 1em; flex: 1; align-content: start; }
-.hall-dept-name { font-weight: 700; color: var(--color-sand); border-bottom: 1px solid rgba(244, 234, 213, 0.16); padding-bottom: 0.25em; margin-bottom: 0.3em; }
-.hall-next-row { display: flex; justify-content: space-between; padding: 0.15em 0; }
-.hall-next-token { font-size: 1.5em; font-weight: 800; font-variant-numeric: tabular-nums; }
-.hall-next-wait { opacity: 0.75; align-self: center; }
-.hall-none { opacity: 0.75; font-size: 0.9em; }
-.hall-foot {
-  display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap;
-  border-top: 1px solid rgba(244, 234, 213, 0.16); padding-top: 0.6em; margin-top: 0.8em; opacity: 0.85;
+.callout-label { justify-content: center; font-size: 1.3em; font-weight: 700; }
+.callout-main { display: flex; justify-content: center; align-items: center; gap: 1.4em; margin-top: 0.15em; }
+.callout-part { display: flex; align-items: center; gap: 0.45em; }
+.callout-word { align-items: flex-end; font-size: 2em; font-weight: 600; }
+.callout-token, .callout-room { font-size: 5.8em; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.callout-arrow { font-size: 3.6em; opacity: 0.6; }
+
+.hall-loading { display: grid; place-items: center; font-size: 1.8em; color: var(--hall-soft); }
+
+/* body: rooms on top, next list below */
+.hall-body { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.1em; min-height: 0; }
+.hall-rooms { display: grid; grid-template-columns: repeat(var(--hall-cols, 5), minmax(0, 1fr)); gap: 1em; }
+.hall-room {
+  display: flex; flex-direction: column; gap: 0.4em; min-width: 0;
+  padding: 0.8em 1em 0.9em; border-radius: 14px; background: var(--hall-faint); border: 1px solid var(--hall-line);
 }
-.hall-note { text-align: center; opacity: 0.65; font-size: 0.85em; }
-@media (max-width: 900px) { .hall-body { grid-template-columns: 1fr; } }
+.hall-room.busy { background: rgba(201, 154, 75, 0.13); border-color: rgba(201, 154, 75, 0.7); }
+.hall-room-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6em; }
+.hall-room-no { font-weight: 700; font-size: 1.05em; }
+.hall-room-dept { align-items: flex-end; text-align: right; font-weight: 600; color: var(--hall-soft); min-width: 0; }
+.hall-room-dept .bi-en { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.hall-room-main { height: 5.8em; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hall-room-token { font-size: 4.4em; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.hall-room-status { align-items: center; font-size: 0.8em; color: var(--hall-soft); margin-top: 0.3em; }
+.hall-room-free { align-items: center; font-size: 1.5em; font-weight: 600; color: var(--hall-soft); }
+
+.hall-next {
+  display: flex; flex-direction: column; gap: 0.7em; min-height: 0; overflow: hidden;
+  padding: 0.9em 1.2em; border-radius: 14px; background: var(--hall-faint); border: 1px solid var(--hall-line);
+}
+.hall-next-head { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
+.hall-section-title { font-size: 1.25em; font-weight: 700; }
+.hall-note { align-items: flex-end; text-align: right; font-size: 0.72em; color: var(--hall-soft); }
+.hall-next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0.8em 2em; align-content: start; }
+.hall-dept { display: flex; flex-direction: column; gap: 0.5em; min-width: 0; }
+.hall-dept-name { display: flex; font-weight: 700; color: var(--color-sand); padding-bottom: 0.2em; border-bottom: 1px solid var(--hall-line); }
+.hall-pills { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.hall-pill {
+  display: inline-flex; align-items: baseline; gap: 0.4em; padding: 0.15em 0.7em; border-radius: var(--radius-pill);
+  background: rgba(244, 234, 213, 0.1); border: 1px solid var(--hall-line);
+}
+.hall-pill-token { font-size: 1.35em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hall-pill-wait { font-size: 0.78em; color: var(--hall-soft); }
+.hall-pill.small .hall-pill-token { font-size: 1.05em; }
+.hall-more { font-size: 0.85em; color: var(--hall-soft); padding: 0 0.3em; }
+.hall-none { flex: 1; display: grid; place-items: center; text-align: center; color: var(--hall-soft); font-size: 1.2em; }
+.hall-none .bi { align-items: center; }
+
+/* footer strip */
+.hall-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 2em;
+  padding: 0.55em 1.2em; border-radius: 12px; background: rgba(244, 234, 213, 0.05); border: 1px solid var(--hall-line);
+}
+.hall-foot-item { display: flex; align-items: center; gap: 0.9em; min-width: 0; }
+.hall-foot-item .hall-pills { flex-wrap: nowrap; overflow: hidden; }
+.hall-foot-label { font-size: 0.8em; font-weight: 600; color: var(--hall-soft); white-space: nowrap; }
+.hall-foot-label .bi-ur { font-size: 0.8em; }
+.hall-foot-count { font-size: 1.5em; font-variant-numeric: tabular-nums; }
+.hall-foot-empty { color: var(--hall-soft); }
 
 /* ----- bottleneck ----- */
 .bn-summary { margin-bottom: 1.1rem; }
