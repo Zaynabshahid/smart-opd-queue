@@ -68,7 +68,7 @@ function Graph({ result }) {
     <svg className="flow-graph" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Hospital flow graph">
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8" />
+          <path d="M0,0 L10,5 L0,10 z" className="flow-arrow" />
         </marker>
       </defs>
       {edges.map(([a, b]) => {

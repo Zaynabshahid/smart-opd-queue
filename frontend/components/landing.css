@@ -1,0 +1,151 @@
+/* Landing page. Colours, type and shadows come from theme.css. */
+
+/* ----- hero ----- */
+.hero {
+  position: relative; min-height: min(100vh, 1000px); min-height: min(100svh, 1000px); height: 640px;
+  display: flex; align-items: flex-start; overflow: hidden; background: var(--color-ink); isolation: isolate;
+}
+.hero-image {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: 45% 55%; /* keeps the HOSPITAL sign in view */ z-index: -2;
+}
+.hero-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(31, 46, 44, 0.78) 0%, rgba(31, 46, 44, 0.7) 26%, rgba(31, 46, 44, 0.34) 44%, rgba(31, 46, 44, 0) 56%),
+    linear-gradient(180deg, rgba(31, 46, 44, 0.35) 0%, rgba(31, 46, 44, 0) 22%);
+}
+.hero-content {
+  width: 100%; max-width: var(--page-width); margin: 0 auto;
+  padding: calc(var(--nav-height) + clamp(1.5rem, 5vh, 4rem)) 1.25rem 3rem;
+}
+.hero-content > * { max-width: 30rem; }
+.hero-content > .hero-title { max-width: 40rem; }
+.hero-label {
+  margin: 0 0 1rem; color: var(--color-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(31, 46, 44, 0.5);
+}
+.hero-title {
+  font-family: var(--font-serif); font-weight: 600; color: var(--color-cream);
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 1.1rem;
+  text-shadow: 0 2px 18px rgba(31, 46, 44, 0.35);
+}
+.hero-sub { color: var(--color-cream); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; margin: 0 0 2rem; opacity: 0.95; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.icon-sm { width: 18px; height: 18px; }
+
+/* ----- sections ----- */
+.band { padding: clamp(3.5rem, 8vw, 6rem) 0; background: var(--color-bg); }
+.band-sand { background: var(--color-sand); }
+.band-soft { background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.band-inner { max-width: var(--page-width); margin: 0 auto; padding: 0 1.25rem; }
+.section-head { max-width: 640px; margin-bottom: 2.4rem; }
+.eyebrow { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary); }
+.band-sand .eyebrow { color: var(--color-ink); }
+.section-title {
+  font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12;
+  letter-spacing: -0.015em; color: var(--color-primary); margin: 0 0 0.8rem;
+}
+.band-sand .section-title { color: var(--color-ink); }
+.section-lead { margin: 0; font-size: 1.05rem; color: var(--color-text); }
+.band-sand .section-lead { color: var(--color-text); }
+
+.icon-badge {
+  display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px;
+  background: var(--color-primary-soft); color: var(--color-primary); margin-bottom: 1rem;
+}
+.icon-badge-warm { background: var(--color-surface); color: var(--color-accent-hover); }
+.icon-badge-sky { background: var(--color-sky-soft); color: var(--color-sky); }
+
+/* problem */
+.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1.1rem; }
+.problem-card {
+  background: rgba(255, 253, 248, 0.6); border: 1px solid rgba(31, 46, 44, 0.1); border-radius: var(--radius);
+  padding: 1.4rem; box-shadow: var(--shadow-sm);
+}
+.problem-card h3, .feature-card h3, .algo-card h3, .step h3 { margin: 0 0 0.4rem; font-size: 1.08rem; color: var(--color-ink); }
+.problem-card p, .feature-card p, .algo-card p, .step p { margin: 0; color: var(--color-text); font-size: 0.94rem; line-height: 1.55; }
+
+/* features */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.1rem; }
+.feature-card, .algo-card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
+  padding: 1.4rem; box-shadow: var(--shadow);
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+.feature-card:hover, .algo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--color-sand); color: inherit; }
+.feature-area { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted); margin-bottom: 0.25rem; }
+.feature-card p { flex: 1; }
+.feature-more {
+  margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.9rem;
+  color: var(--color-primary); transition: gap var(--speed) var(--ease);
+}
+.feature-card:hover .feature-more { gap: 0.6rem; color: var(--color-accent-hover); }
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; counter-reset: none; }
+.step { position: relative; }
+.step:not(:last-child)::after {
+  content: ""; position: absolute; top: 37px; right: -0.9rem; width: 0.7rem; height: 2px; background: var(--color-sand);
+}
+.step-link {
+  display: block; height: 100%; text-decoration: none; color: inherit; padding: 1.4rem; border-radius: var(--radius);
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  transition: border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+a.step-link:hover { border-color: var(--color-accent); box-shadow: var(--shadow); color: inherit; }
+.step-number {
+  position: absolute; top: 1.4rem; right: 1.4rem; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-accent); color: var(--color-ink); font-weight: 800; font-size: 0.95rem;
+}
+.steps-note {
+  margin: 1.8rem 0 0; padding: 0.9rem 1.1rem; border-left: 4px solid var(--color-accent); background: var(--color-accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0; color: var(--color-ink); font-weight: 500;
+}
+
+/* algorithms */
+.algo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 1.1rem; }
+
+/* ----- footer ----- */
+.footer { background: var(--color-ink); color: var(--color-cream); padding: 3.5rem 0 3rem; }
+.footer-inner {
+  max-width: var(--page-width); margin: 0 auto; padding: 0 1.25rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
+}
+.footer-name { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; }
+.footer-brand p { margin: 0.8rem 0 0; color: var(--color-cream); opacity: 0.9; }
+.footer-brand .footer-small { font-size: 0.85rem; opacity: 0.7; }
+.footer-col h3 { color: var(--color-accent); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0.4rem 0 0.9rem; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.footer-link { color: var(--color-cream); text-decoration: none; opacity: 0.85; transition: opacity var(--speed) var(--ease), color var(--speed) var(--ease); }
+.footer-link:hover { color: var(--color-sand); opacity: 1; text-decoration: underline; }
+
+/* On wider screens the image is anchored further left and higher, which keeps
+   the HOSPITAL sign to the right of and below the headline block. */
+@media (min-width: 900px) {
+  .hero-image { object-position: 20% 25%; }
+}
+
+/* ----- smaller screens ----- */
+@media (max-width: 960px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .step:nth-child(2)::after { display: none; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(31, 46, 44, 0.82) 0%, rgba(31, 46, 44, 0.62) 45%, rgba(31, 46, 44, 0.35) 100%);
+  }
+  .hero-content { padding-top: calc(var(--nav-height) + 1.75rem); }
+  .hero-content { padding-bottom: 2rem; }
+  .hero-sub { margin-bottom: 1.4rem; }
+  .hero-actions { gap: 0.6rem; }
+  .hero-actions .btn { flex: 1 1 auto; padding: 0.7rem 0.95rem; font-size: 0.94rem; }
+  .steps { grid-template-columns: 1fr; }
+  .step::after { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+}

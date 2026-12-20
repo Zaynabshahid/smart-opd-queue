@@ -133,7 +133,7 @@ export default function HallScreen() {
                     <span>Room {r.room} <span className="urdu">کمرہ</span></span>
                     <span>{d.en} <span className="urdu">{d.ur}</span></span>
                   </div>
-                  <div className="hall-room-token">{r.token ?? "—"}</div>
+                  <div className="hall-room-token">{r.token ?? "-"}</div>
                   <div className="hall-room-status">
                     {r.status === "busy" ? <>With doctor <span className="urdu">ڈاکٹر کے پاس</span></> : <>Free <span className="urdu">فارغ</span></>}
                   </div>
@@ -167,7 +167,7 @@ export default function HallScreen() {
             <div className="hall-foot">
               <span>
                 Recently called <span className="urdu">حال ہی میں بلائے گئے</span>:{" "}
-                {state.recent_calls.length === 0 ? "—" : state.recent_calls.map((c) => `${c.token}→${c.room}`).join("   ")}
+                {state.recent_calls.length === 0 ? "-" : state.recent_calls.map((c) => `${c.token}→${c.room}`).join("   ")}
               </span>
               <span>
                 Waiting for triage <span className="urdu">نرس کے منتظر</span>: <strong>{state.awaiting_triage}</strong>

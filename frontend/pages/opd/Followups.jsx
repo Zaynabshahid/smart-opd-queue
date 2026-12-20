@@ -88,7 +88,7 @@ function Timeline({ slots, items, from, to, booked, laneMode }) {
           key={it.id}
           className={"tl-item w" + Math.min(5, Math.max(1, Math.round(it.weight))) + (booked && !booked.has(it.id) ? " rejected" : "")}
           style={{ left: pct(it.start) + "%", width: Math.max(0.8, pct(it.end) - pct(it.start)) + "%", top: 24 + it.lane * 30 }}
-          title={`${it.id} ${it.name || ""}  ${clock(it.start)}–${clock(it.end)}  weight ${it.weight}`}
+          title={`${it.id} ${it.name || ""}  ${clock(it.start)}-${clock(it.end)}  weight ${it.weight}`}
         >
           {it.id}
         </div>
@@ -267,7 +267,7 @@ export default function Followups() {
                   <tbody>
                     {bookings.map((b) => (
                       <tr key={b.request_id}>
-                        <td className="mono">{clock(b.start)}–{clock(b.end)}</td>
+                        <td className="mono">{clock(b.start)}-{clock(b.end)}</td>
                         <td><strong>{b.request_id}</strong>{byId[b.request_id] && !byId[b.request_id].fixed && <span className="muted small"> (placed)</span>}</td>
                         <td>{b.name}</td>
                         <td className="num">{b.weight}</td>

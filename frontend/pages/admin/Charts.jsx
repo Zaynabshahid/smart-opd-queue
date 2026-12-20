@@ -10,9 +10,9 @@ import { Legend, LineChart, RatioChart, STRATEGIES } from "./svgCharts.jsx";
 const SIZES = [25, 50, 75, 100, 150, 200, 250, 300, 400];
 
 const METHODS = [
-  { key: "greedy", title: "Greedy list scheduling", bound: 2, boundLabel: "2x bound", color: "#257de0",
+  { key: "greedy", title: "Greedy list scheduling", bound: 2, boundLabel: "2x bound", color: "#3E5A55",
     note: "Each patient goes to the doctor free soonest, in arrival order." },
-  { key: "lpt", title: "LPT (longest first, then greedy)", bound: 4 / 3, boundLabel: "4/3 bound", color: "#f47230",
+  { key: "lpt", title: "LPT (longest first, then greedy)", bound: 4 / 3, boundLabel: "4/3 bound", color: "#C99A4B",
     note: "The longest consults are placed first, then the same greedy rule." },
 ];
 

@@ -1,14 +1,14 @@
 // Small chart pieces for the admin pages, drawn in plain SVG like the
 // bottleneck graph in pages/opd. No chart library is needed.
 
-// The five strategies, in the backend's order, with the same colours as the
-// charts in simulator/results/.
+// The five strategies, in the backend's order, with the chart series colours
+// from components/theme.css (--chart-1 to --chart-5).
 export const STRATEGIES = [
-  { key: "fcfs", label: "FCFS", long: "First come first served", color: "#257de0" },
-  { key: "sjf", label: "SJF", long: "Shortest job first", color: "#f47230" },
-  { key: "priority", label: "Priority", long: "Priority", color: "#00b894" },
-  { key: "priority_aging", label: "Aging", long: "Priority with aging", color: "#8e5bd0" },
-  { key: "smith", label: "Smith", long: "Smith's rule", color: "#e0457b" },
+  { key: "fcfs", label: "FCFS", long: "First come first served", color: "#3E5A55" },
+  { key: "sjf", label: "SJF", long: "Shortest job first", color: "#C99A4B" },
+  { key: "priority", label: "Priority", long: "Priority", color: "#5D8898" },
+  { key: "priority_aging", label: "Aging", long: "Priority with aging", color: "#B5523B" },
+  { key: "smith", label: "Smith", long: "Smith's rule", color: "#A5A78B" },
 ];
 export const STRATEGY = Object.fromEntries(STRATEGIES.map((s) => [s.key, s]));
 
