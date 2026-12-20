@@ -43,6 +43,48 @@ Zaynab Shahid owns `engine/` and `backend/`: the data structure that holds waiti
 | Project starts with one command | Done, see below |
 | Benchmark graph, proofs and architecture diagram in the report | Benchmark graph is generated. The report is written separately |
 
+## Laiba Riaz: bottleneck finder, follow up planner and OPD screens
+
+Laiba Riaz owns `planning/` and `frontend/pages/opd/`: the algorithms that look at the hospital as a whole, and the screens used by staff and patients.
+
+**Algorithms** (`planning/`, no outside libraries)
+- **Edmonds Karp max flow** written from scratch (`maxflow.py`): a residual graph with paired forward and reverse edges, BFS for the shortest augmenting path, O(V·E²).
+- **Bottleneck finder** (`bottleneck.py`): the hospital stages carry capacities in patients per hour, so every stage is split into `X:in → X:out` with the stage capacity on that edge. The min cut (stages reachable from Entry in the residual graph) names the bottleneck. With the default doctors the OPD serves at most 31 patients per hour and the consult rooms are the bottleneck. If the rooms are made three times as fast, the bottleneck moves to Triage at 70.
+- **Activity selection** (greedy, earliest finish first) books the most follow ups. **Weighted interval scheduling** (DP, `OPT(j) = max(OPT(j-1), w_j + OPT(p(j)))` with binary search for `p(j)`) books the most important ones. Both run in O(n log n). Requests with no fixed time are fitted into the gaps that are left: shortest first for greedy, 0/1 knapsack per gap for DP.
+- On the example day in `planning/examples.py` greedy books 7 follow ups with total weight 11, and DP books 4 with total weight 14.
+- 148 tests, including checks against brute force on random inputs: max flow against every possible s–t cut, and greedy and DP against every subset of intervals.
+
+```
+python -m planning          # prints the bottleneck and a greedy vs DP comparison
+```
+
+**OPD screens** (React, `frontend/pages/opd/`)
+
+| Screen | What it does |
+|---|---|
+| Token desk | Issue a token, look up where a token is |
+| Triage | Nurse sets level 1 to 5 with one click, and can change it until the patient is called |
+| Doctor | Choose your room once, then press **Call next**. Shows the department queue with estimated waits |
+| Hall screen | Full screen TV in Urdu and English. A big "Token → Room" banner flashes on every call, with an optional chime and spoken announcement. Live over `/ws/display`, reconnects by itself |
+| Bottleneck | The hospital graph drawn with flow on every corridor and the min cut in red. Sliders and presets change stage capacities so you can watch the bottleneck move |
+| Follow ups | Edit the doctor's free slots and requests, run greedy, DP or both, and see the chosen slots on a timeline. Plans are saved through `POST /followups` |
+
+Staff screens refresh themselves whenever anything happens in the OPD, because they listen to the same WebSocket feed as the hall screen.
+
+### Run the screens
+
+Node 18 or newer. With the backend running (`python -m backend`), in a second terminal:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The hall screen is at http://127.0.0.1:5173/#/opd/hall. To use a backend somewhere else, set `VITE_API_URL`, for example `VITE_API_URL=http://192.168.1.10:8000 npm run dev`.
+
+**Adding screens.** `frontend/main.jsx` loads every `frontend/pages/<area>/routes.jsx` automatically. To add the admin pages, create `frontend/pages/admin/routes.jsx` in the same shape as the OPD one. No shared file needs to change. Shared pieces are in `frontend/components/`: `Layout`, `Card`, `Button`, `Field`, `Notice`, `PriorityBadge`, the `api` client and the `useLiveResource` and `useDisplayFeed` hooks.
+
 ## Run it
 
 Python 3.10 or newer.
@@ -97,6 +139,15 @@ engine/            heap, scheduling strategies, benchmark
 backend/           FastAPI application, SQLite storage, WebSockets
   routers/         one file per group of endpoints
   tests/
+planning/          max flow bottleneck finder and follow up planner
+  maxflow.py       Edmonds Karp, written from scratch
+  bottleneck.py    find_bottleneck: stage splitting and the min cut
+  followups.py     plan_followups: activity selection and weighted interval DP
+  examples.py      example hospital and follow up day
+  tests/
+frontend/          React screens (Vite)
+  components/      shared layout, UI pieces, API client, live feed hooks
+  pages/opd/       token desk, triage, doctor, hall screen, bottleneck, follow ups
 shared/            data classes and mock stand ins used by every module
 ```
 
