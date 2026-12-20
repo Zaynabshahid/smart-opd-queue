@@ -1,0 +1,3544 @@
+{
+ "summary": {
+  "cases": 500,
+  "seed": 2024,
+  "doctors": [
+   2,
+   4
+  ],
+  "patients": [
+   4,
+   9
+  ],
+  "greedy": {
+   "worst_ratio": 1.5333,
+   "average_ratio": 1.1015,
+   "optimal_cases": 146,
+   "within_bound": true,
+   "worst_case": {
+    "case": 492,
+    "doctors": 4,
+    "consults": "19 18 10 8 11 12 28 12",
+    "optimal": 30.0,
+    "greedy": 46.0
+   },
+   "bound": "2 - 1/m"
+  },
+  "lpt": {
+   "worst_ratio": 1.125,
+   "average_ratio": 1.0093,
+   "optimal_cases": 378,
+   "within_bound": true,
+   "worst_case": {
+    "case": 384,
+    "doctors": 3,
+    "consults": "19 22 16 3 26 29 13 15",
+    "optimal": 48.0,
+    "lpt": 54.0
+   },
+   "bound": "4/3 - 1/(3m)"
+  }
+ },
+ "cases": [
+  {
+   "case": 1,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.4848,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 2,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1707,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 3,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1724,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 4,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 5,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0488,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 6,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 7,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0323,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 8,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0811,
+   "lpt_ratio": 1.0541
+  },
+  {
+   "case": 9,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.2955,
+   "lpt_ratio": 1.0455
+  },
+  {
+   "case": 10,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 11,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0943,
+   "lpt_ratio": 1.0566
+  },
+  {
+   "case": 12,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 13,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 14,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 15,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 16,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.2,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 17,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0286,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 18,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1389,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 19,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 20,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1912,
+   "lpt_ratio": 1.0294
+  },
+  {
+   "case": 21,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.1404,
+   "lpt_ratio": 1.0526
+  },
+  {
+   "case": 22,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 23,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.325,
+   "lpt_ratio": 1.025
+  },
+  {
+   "case": 24,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.027,
+   "lpt_ratio": 1.0135
+  },
+  {
+   "case": 25,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.1875,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 26,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.025,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 27,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0833,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 28,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0976,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 29,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.25,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 30,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0909,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 31,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1111,
+   "lpt_ratio": 1.0556
+  },
+  {
+   "case": 32,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.2,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 33,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 34,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0328
+  },
+  {
+   "case": 35,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 36,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0943,
+   "lpt_ratio": 1.0377
+  },
+  {
+   "case": 37,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 38,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 39,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1034,
+   "lpt_ratio": 1.0345
+  },
+  {
+   "case": 40,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0833,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 41,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 42,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1132,
+   "lpt_ratio": 1.0189
+  },
+  {
+   "case": 43,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 44,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 45,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 46,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1739,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 47,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0606,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 48,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.2778,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 49,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.129,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 50,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.3125,
+   "lpt_ratio": 1.0208
+  },
+  {
+   "case": 51,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.2727,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 52,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1628,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 53,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 54,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0789,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 55,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0789,
+   "lpt_ratio": 1.0132
+  },
+  {
+   "case": 56,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.1186,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 57,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 58,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1111,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 59,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.25,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 60,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.1778,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 61,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 62,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1096,
+   "lpt_ratio": 1.0411
+  },
+  {
+   "case": 63,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.186,
+   "lpt_ratio": 1.0698
+  },
+  {
+   "case": 64,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 65,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 66,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 67,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0294
+  },
+  {
+   "case": 68,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 69,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1698,
+   "lpt_ratio": 1.0755
+  },
+  {
+   "case": 70,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2424,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 71,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.381,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 72,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2917,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 73,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0294,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 74,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.061,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 75,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1143,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 76,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 77,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1,
+   "lpt_ratio": 1.0333
+  },
+  {
+   "case": 78,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0417,
+   "lpt_ratio": 1.0417
+  },
+  {
+   "case": 79,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.2381,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 80,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0741,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 81,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0476,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 82,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 83,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1296,
+   "lpt_ratio": 1.0185
+  },
+  {
+   "case": 84,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0976,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 85,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.1136,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 86,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.3684,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 87,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0882,
+   "lpt_ratio": 1.0294
+  },
+  {
+   "case": 88,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1222,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 89,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0517
+  },
+  {
+   "case": 90,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2414,
+   "lpt_ratio": 1.1207
+  },
+  {
+   "case": 91,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.2321,
+   "lpt_ratio": 1.0536
+  },
+  {
+   "case": 92,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0909,
+   "lpt_ratio": 1.0758
+  },
+  {
+   "case": 93,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.2963,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 94,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0435,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 95,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.1429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 96,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 97,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 98,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1351,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 99,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1136,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 100,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.3333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 101,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.1569,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 102,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0385
+  },
+  {
+   "case": 103,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0769
+  },
+  {
+   "case": 104,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0109,
+   "lpt_ratio": 1.0435
+  },
+  {
+   "case": 105,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 106,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.039,
+   "lpt_ratio": 1.026
+  },
+  {
+   "case": 107,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1778,
+   "lpt_ratio": 1.0222
+  },
+  {
+   "case": 108,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2609,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 109,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.25,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 110,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 111,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2439,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 112,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0244,
+   "lpt_ratio": 1.0244
+  },
+  {
+   "case": 113,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.119,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 114,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1373,
+   "lpt_ratio": 1.0588
+  },
+  {
+   "case": 115,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 116,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.193,
+   "lpt_ratio": 1.0351
+  },
+  {
+   "case": 117,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.08,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 118,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0938,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 119,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.2857,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 120,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 121,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 122,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.4667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 123,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2778,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 124,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2692,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 125,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 126,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.1091,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 127,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1818,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 128,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.08,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 129,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 130,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.2667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 131,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 132,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1765,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 133,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 134,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0377
+  },
+  {
+   "case": 135,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1957,
+   "lpt_ratio": 1.0217
+  },
+  {
+   "case": 136,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0328,
+   "lpt_ratio": 1.0164
+  },
+  {
+   "case": 137,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0577,
+   "lpt_ratio": 1.0192
+  },
+  {
+   "case": 138,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1842,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 139,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 140,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1224,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 141,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0746,
+   "lpt_ratio": 1.0149
+  },
+  {
+   "case": 142,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0938,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 143,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2727,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 144,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0612,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 145,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0278,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 146,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0227,
+   "lpt_ratio": 1.0227
+  },
+  {
+   "case": 147,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0172,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 148,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 149,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1176,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 150,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.1034,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 151,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0923,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 152,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 153,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1463,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 154,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 155,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0476,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 156,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 157,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0847,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 158,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1154,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 159,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0889,
+   "lpt_ratio": 1.0222
+  },
+  {
+   "case": 160,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0755,
+   "lpt_ratio": 1.0566
+  },
+  {
+   "case": 161,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1034,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 162,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 163,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 164,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 165,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.093,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 166,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0357,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 167,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0526,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 168,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.3571,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 169,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.3333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 170,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.3514,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 171,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 172,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.1163,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 173,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1525,
+   "lpt_ratio": 1.0169
+  },
+  {
+   "case": 174,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1081,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 175,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 176,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 177,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0351,
+   "lpt_ratio": 1.0175
+  },
+  {
+   "case": 178,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 179,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.15,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 180,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0889,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 181,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0476
+  },
+  {
+   "case": 182,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 183,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 184,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 185,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0149,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 186,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.119,
+   "lpt_ratio": 1.0714
+  },
+  {
+   "case": 187,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1538,
+   "lpt_ratio": 1.0385
+  },
+  {
+   "case": 188,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2759,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 189,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 190,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0217,
+   "lpt_ratio": 1.0217
+  },
+  {
+   "case": 191,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1321,
+   "lpt_ratio": 1.0566
+  },
+  {
+   "case": 192,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.5294,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 193,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0328
+  },
+  {
+   "case": 194,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 195,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.06,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 196,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.1277,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 197,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0135,
+   "lpt_ratio": 1.027
+  },
+  {
+   "case": 198,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0256,
+   "lpt_ratio": 1.0128
+  },
+  {
+   "case": 199,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 200,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 201,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1395,
+   "lpt_ratio": 1.0233
+  },
+  {
+   "case": 202,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 203,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.1212,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 204,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.16,
+   "lpt_ratio": 1.08
+  },
+  {
+   "case": 205,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 206,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 207,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.2241,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 208,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 209,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1163,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 210,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2069,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 211,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.3043,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 212,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0714,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 213,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0682,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 214,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 215,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1795,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 216,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1724,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 217,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 218,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1538,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 219,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0877,
+   "lpt_ratio": 1.0351
+  },
+  {
+   "case": 220,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0426,
+   "lpt_ratio": 1.0213
+  },
+  {
+   "case": 221,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.2439,
+   "lpt_ratio": 1.0244
+  },
+  {
+   "case": 222,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.3929,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 223,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.2812,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 224,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0108,
+   "lpt_ratio": 1.0215
+  },
+  {
+   "case": 225,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.2286,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 226,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1633,
+   "lpt_ratio": 1.0204
+  },
+  {
+   "case": 227,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0392,
+   "lpt_ratio": 1.0588
+  },
+  {
+   "case": 228,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 229,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1944,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 230,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 231,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 232,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 233,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0182,
+   "lpt_ratio": 1.0182
+  },
+  {
+   "case": 234,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1379,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 235,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1837,
+   "lpt_ratio": 1.0408
+  },
+  {
+   "case": 236,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 237,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0233,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 238,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1364,
+   "lpt_ratio": 1.0455
+  },
+  {
+   "case": 239,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0526,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 240,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 241,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.102,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 242,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 243,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.2143,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 244,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 245,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1081,
+   "lpt_ratio": 1.0135
+  },
+  {
+   "case": 246,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 247,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.025,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 248,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0364,
+   "lpt_ratio": 1.0545
+  },
+  {
+   "case": 249,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0361,
+   "lpt_ratio": 1.0843
+  },
+  {
+   "case": 250,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.1304,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 251,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0455,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 252,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.098,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 253,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 254,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 255,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 256,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0968,
+   "lpt_ratio": 1.0323
+  },
+  {
+   "case": 257,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1304,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 258,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2051,
+   "lpt_ratio": 1.0256
+  },
+  {
+   "case": 259,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0508,
+   "lpt_ratio": 1.1017
+  },
+  {
+   "case": 260,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1045,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 261,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.119,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 262,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 263,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 264,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 265,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0208,
+   "lpt_ratio": 1.0208
+  },
+  {
+   "case": 266,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 267,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 268,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1818,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 269,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.16,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 270,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 271,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 272,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0685,
+   "lpt_ratio": 1.0274
+  },
+  {
+   "case": 273,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.04,
+   "lpt_ratio": 1.0267
+  },
+  {
+   "case": 274,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0125,
+   "lpt_ratio": 1.0125
+  },
+  {
+   "case": 275,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 276,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0882,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 277,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.2222,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 278,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 279,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.4074,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 280,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.1538,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 281,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 282,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.2917,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 283,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.1905,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 284,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0541,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 285,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1026,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 286,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0471,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 287,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 288,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1842,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 289,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 290,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0789,
+   "lpt_ratio": 1.0526
+  },
+  {
+   "case": 291,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0784,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 292,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 293,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1818,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 294,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 295,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 296,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 297,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0682,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 298,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 299,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 300,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0746,
+   "lpt_ratio": 1.0597
+  },
+  {
+   "case": 301,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.175,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 302,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1702,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 303,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0588,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 304,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 305,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0179,
+   "lpt_ratio": 1.1071
+  },
+  {
+   "case": 306,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0323,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 307,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1509,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 308,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 309,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0435,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 310,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2143,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 311,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.1379,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 312,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1739,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 313,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0444,
+   "lpt_ratio": 1.0222
+  },
+  {
+   "case": 314,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0962,
+   "lpt_ratio": 1.0192
+  },
+  {
+   "case": 315,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.15,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 316,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 317,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 318,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2222,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 319,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0417,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 320,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2963,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 321,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1702,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 322,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.125,
+   "lpt_ratio": 1.0357
+  },
+  {
+   "case": 323,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 324,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 325,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.2121,
+   "lpt_ratio": 1.0152
+  },
+  {
+   "case": 326,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 327,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.069,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 328,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 329,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0714,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 330,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 331,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.12,
+   "lpt_ratio": 1.04
+  },
+  {
+   "case": 332,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 333,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.2381,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 334,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.3529,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 335,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.303,
+   "lpt_ratio": 1.0303
+  },
+  {
+   "case": 336,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1212,
+   "lpt_ratio": 1.0303
+  },
+  {
+   "case": 337,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0238,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 338,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 339,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.1154,
+   "lpt_ratio": 1.1154
+  },
+  {
+   "case": 340,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 341,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0877,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 342,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.3529,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 343,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1875,
+   "lpt_ratio": 1.0312
+  },
+  {
+   "case": 344,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.1053,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 345,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1818,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 346,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0795,
+   "lpt_ratio": 1.0114
+  },
+  {
+   "case": 347,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 348,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.3529,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 349,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.2143,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 350,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.2439,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 351,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.4,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 352,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0175,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 353,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0145,
+   "lpt_ratio": 1.029
+  },
+  {
+   "case": 354,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0893,
+   "lpt_ratio": 1.0536
+  },
+  {
+   "case": 355,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.2281,
+   "lpt_ratio": 1.0175
+  },
+  {
+   "case": 356,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 357,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1039,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 358,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0169,
+   "lpt_ratio": 1.0678
+  },
+  {
+   "case": 359,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2,
+   "lpt_ratio": 1.0222
+  },
+  {
+   "case": 360,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 361,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0714,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 362,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.102,
+   "lpt_ratio": 1.0204
+  },
+  {
+   "case": 363,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0156
+  },
+  {
+   "case": 364,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0656,
+   "lpt_ratio": 1.0164
+  },
+  {
+   "case": 365,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1304,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 366,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0685,
+   "lpt_ratio": 1.0274
+  },
+  {
+   "case": 367,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0909,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 368,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 369,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.2308,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 370,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 371,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.2037,
+   "lpt_ratio": 1.0741
+  },
+  {
+   "case": 372,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 373,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0886,
+   "lpt_ratio": 1.0253
+  },
+  {
+   "case": 374,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1207,
+   "lpt_ratio": 1.0345
+  },
+  {
+   "case": 375,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 376,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0704,
+   "lpt_ratio": 1.0141
+  },
+  {
+   "case": 377,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 378,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1017,
+   "lpt_ratio": 1.0847
+  },
+  {
+   "case": 379,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0282
+  },
+  {
+   "case": 380,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1042,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 381,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1184,
+   "lpt_ratio": 1.0263
+  },
+  {
+   "case": 382,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.125,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 383,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.15,
+   "lpt_ratio": 1.025
+  },
+  {
+   "case": 384,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0417,
+   "lpt_ratio": 1.125
+  },
+  {
+   "case": 385,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1714,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 386,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0952,
+   "lpt_ratio": 1.0238
+  },
+  {
+   "case": 387,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.4167,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 388,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.25,
+   "lpt_ratio": 1.0385
+  },
+  {
+   "case": 389,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.069,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 390,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.129,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 391,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.125,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 392,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.2857,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 393,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.2432,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 394,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 395,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.05,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 396,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0357,
+   "lpt_ratio": 1.0238
+  },
+  {
+   "case": 397,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 398,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 399,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.1923,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 400,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.1,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 401,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.1667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 402,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 403,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0588,
+   "lpt_ratio": 1.0294
+  },
+  {
+   "case": 404,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.3462,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 405,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 406,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 407,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0278,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 408,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 409,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0732,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 410,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.3571,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 411,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 412,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0541,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 413,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.2857,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 414,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2439,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 415,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 416,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.1628,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 417,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.122,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 418,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 419,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.1522,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 420,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0455,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 421,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0789,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 422,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 423,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 424,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0545,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 425,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0976,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 426,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0759,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 427,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.1091,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 428,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.3929,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 429,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 430,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 431,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.0244,
+   "lpt_ratio": 1.0244
+  },
+  {
+   "case": 432,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0698,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 433,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.225,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 434,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.037,
+   "lpt_ratio": 1.037
+  },
+  {
+   "case": 435,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 436,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.0426,
+   "lpt_ratio": 1.0213
+  },
+  {
+   "case": 437,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0167
+  },
+  {
+   "case": 438,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1429,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 439,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 440,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.102,
+   "lpt_ratio": 1.0612
+  },
+  {
+   "case": 441,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 442,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 443,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0161,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 444,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 445,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 446,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.2759,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 447,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 448,
+   "doctors": 2,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0435
+  },
+  {
+   "case": 449,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2391,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 450,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0811,
+   "lpt_ratio": 1.0541
+  },
+  {
+   "case": 451,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0968,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 452,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.1111,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 453,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 454,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.2195,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 455,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 456,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 457,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.1154,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 458,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 459,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 460,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2444,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 461,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 462,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 463,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.4,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 464,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 465,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.375,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 466,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 467,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0204
+  },
+  {
+   "case": 468,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.1111,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 469,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.1837,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 470,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0952,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 471,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 472,
+   "doctors": 4,
+   "patients": 7,
+   "greedy_ratio": 1.0667,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 473,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1633,
+   "lpt_ratio": 1.0204
+  },
+  {
+   "case": 474,
+   "doctors": 4,
+   "patients": 6,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 475,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0506,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 476,
+   "doctors": 3,
+   "patients": 6,
+   "greedy_ratio": 1.0476,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 477,
+   "doctors": 2,
+   "patients": 8,
+   "greedy_ratio": 1.0172,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 478,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.2222,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 479,
+   "doctors": 3,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 480,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.122,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 481,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 482,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 483,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.05,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 484,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0488,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 485,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.3333,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 486,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 487,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.0678,
+   "lpt_ratio": 1.0169
+  },
+  {
+   "case": 488,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.3478,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 489,
+   "doctors": 2,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 490,
+   "doctors": 3,
+   "patients": 7,
+   "greedy_ratio": 1.0294,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 491,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 492,
+   "doctors": 4,
+   "patients": 8,
+   "greedy_ratio": 1.5333,
+   "lpt_ratio": 1.0667
+  },
+  {
+   "case": 493,
+   "doctors": 3,
+   "patients": 5,
+   "greedy_ratio": 1.1034,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 494,
+   "doctors": 4,
+   "patients": 4,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 495,
+   "doctors": 3,
+   "patients": 8,
+   "greedy_ratio": 1.1778,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 496,
+   "doctors": 4,
+   "patients": 5,
+   "greedy_ratio": 1.0,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 497,
+   "doctors": 2,
+   "patients": 5,
+   "greedy_ratio": 1.0909,
+   "lpt_ratio": 1.0
+  },
+  {
+   "case": 498,
+   "doctors": 2,
+   "patients": 9,
+   "greedy_ratio": 1.1081,
+   "lpt_ratio": 1.0135
+  },
+  {
+   "case": 499,
+   "doctors": 3,
+   "patients": 9,
+   "greedy_ratio": 1.1,
+   "lpt_ratio": 1.04
+  },
+  {
+   "case": 500,
+   "doctors": 2,
+   "patients": 7,
+   "greedy_ratio": 1.1224,
+   "lpt_ratio": 1.0204
+  }
+ ]
+}

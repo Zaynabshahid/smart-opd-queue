@@ -43,6 +43,75 @@ Zaynab Shahid owns `engine/` and `backend/`: the data structure that holds waiti
 | Project starts with one command | Done, see below |
 | Benchmark graph, proofs and architecture diagram in the report | Benchmark graph is generated. The report is written separately |
 
+## Rameen Arshad: OPD day simulator and admin pages
+
+Rameen Arshad owns `simulator/` and `frontend/pages/admin/`: a simulator that runs a whole OPD day through the real queue engine so the five strategies can be compared on exactly the same patients, the algorithms that decide which doctor sees which patient, and the admin screens.
+
+**Algorithms** (`simulator/`, no outside libraries apart from matplotlib for the charts)
+- **Discrete event simulator** (`simulation.py`, `events.py`): three kinds of event (patient arrives, emergency arrives, consult ends) wait in Member 1's `MinHeap`, ordered by time. The loop jumps from one event to the next instead of ticking every minute. Waiting patients are held in the real scheduler from `make_scheduler`, which picks who goes in whenever a doctor is free. At the same minute a consult end is handled before an arrival, so runs never depend on luck. A day with n patients and m doctors costs O((n + m) log n).
+- **Arrival generator** (`arrivals.py`): the OPD opens at 8:00, the last token is at 12:00 and no consult starts after 14:00. Arrivals follow a heavy morning rush (8:30 to 10:30 gets five times the arrivals per minute of the last half hour). Triage levels 1 to 5 are mixed 5%, 10%, 30%, 30% and 25%, consult times are random around 18, 14, 10, 8 and 6 minutes from critical to follow up, and half of the critical patients come in as emergencies. Every random number comes from one `random.Random(seed)`, so the same seed always gives the same day.
+- **Doctor assignment** (`assignment.py`): `assign_doctor(patient, doctors, now, method)` has the agreed signature and `plan_assignment(patients, doctors, now, method)` works on a batch. **Greedy list scheduling** keeps the doctors in a `MinHeap` by the time they become free and gives each patient to the doctor free soonest, O(n log m). **LPT** sorts the longest consults first and then runs greedy, O(n log n). **Brute force** tries all m^n assignments and keeps the shortest day, limited to 10 patients.
+- **Approximation experiment** (`experiment.py`): 500 random cases with 2 to 4 doctors and 4 to 9 patients, comparing the makespan (when the last doctor finishes) of greedy and LPT with the brute force optimum.
+
+| Method | Bound from theory | Worst ratio found | Average ratio | Optimal in |
+|---|---|---|---|---|
+| Greedy | 2 - 1/m (within 2x) | 1.533 | 1.101 | 146 of 500 cases |
+| LPT | 4/3 - 1/(3m) (within 4/3x) | 1.125 | 1.009 | 378 of 500 cases |
+
+No case breaks its bound. The classic example where both fall short is consults of 3, 3, 2, 2 and 2 minutes on 2 doctors: greedy and LPT both finish at 7, while the best split (3 + 3 and 2 + 2 + 2) finishes at 6.
+
+- **Metrics**: `run_simulation(strategy, num_doctors, num_patients, seed)` returns the same keys as the mock: `strategy`, `avg_wait` and `max_wait` (minutes from arrival to consult start), `critical_wait` (average wait of level 1 patients), `left_unseen` (still waiting at 14:00), `doctor_utilization` (busy time over opening time, 0 to 1) and `patients_served`. A bad strategy or number raises `ValueError`, which the backend turns into a 422. The backend's largest request (all five strategies, 50 doctors, 5000 patients) takes about 0.6 seconds.
+- 100 tests, including days worked out by hand, a check that the queue really is Member 1's engine, brute force against a separate check over every assignment, and a check that the backend reports the simulator as real.
+
+```
+python -m simulator                    # five strategies on one day, and greedy, LPT and brute force side by side
+python -m simulator.experiment         # approximation experiment and every chart below
+python -m simulator.experiment --quick # a fast check with fewer cases
+```
+
+Charts and the numbers behind them (CSV) are saved in `simulator/results/`.
+
+All five strategies on the same day (3 doctors, 200 patients, seed 42, the default of `POST /simulate`):
+
+| Strategy | Average wait | Longest wait | Critical wait | Left unseen | Served |
+|---|---|---|---|---|---|
+| FCFS | 108.1 min | 221.7 min | 124.0 min | 83 | 117 |
+| SJF | 56.0 min | 318.6 min | 13.8 min | 57 | 143 |
+| Priority | 90.3 min | 300.7 min | 2.4 min | 98 | 102 |
+| Priority with aging | 111.7 min | 240.5 min | 11.4 min | 93 | 107 |
+| Smith's rule | 73.5 min | 288.0 min | 2.1 min | 89 | 111 |
+
+SJF has the lowest average wait and serves the most patients, as the exchange argument predicts, but it keeps pushing long consults back: it has the longest wait of all, and because critical cases have the longest consults, their wait under SJF jumps to 200 minutes on some days. Priority and Smith's rule see critical patients in about 2 minutes instead of 124 under FCFS. Aging gives up a little of that (11 minutes) to cut the longest wait by an hour compared with plain priority. All doctors are busy 95% of the day under every strategy, so the strategies only decide who waits, not how much work gets done.
+
+The simulator uses one shared queue for all doctors and treats the expected consult time as exact. Both keep the comparison about the strategies alone, but they favour SJF and Smith's rule, which use the consult time.
+
+![Waiting time as the OPD gets busier](simulator/results/wait_vs_patients.png)
+
+![All five strategies on the same day](simulator/results/strategy_comparison.png)
+
+![Greedy and LPT against brute force](simulator/results/approximation.png)
+
+**Admin pages** (React, `frontend/pages/admin/`)
+
+| Screen | What it does |
+|---|---|
+| Live queue | Totals, queue length per department split by triage level, and each doctor's status, current token, time until free and share of the waiting line. Refreshes itself on every token, triage and call |
+| Simulation | Choose a strategy (or all five), doctors, patients and seed, press **Run simulation**. Calls `POST /simulate` and shows a table with the best value in each column and a bar chart per metric |
+| Charts | Average and critical wait against the number of patients for all five strategies, from real `POST /simulate` calls. The approximation results with the bound lines, read from `approximation.json`, which `python -m simulator.experiment` writes |
+
+The charts are plain SVG and the pages use the shared components and theme, so no new packages are needed.
+
+**Definition of done**
+
+| Requirement | Status |
+|---|---|
+| Simulator runs a full OPD day and gives the same result for the same seed | Done |
+| `run_simulation` returns all metrics for all 5 strategies using the real engine | Done. `GET /health` shows `run_simulation` as real |
+| `assign_doctor` works with greedy, LPT and brute force | Done, with `plan_assignment` for batches |
+| Approximation experiment complete and results recorded | Done. 500 cases, no bound broken, results in `simulator/results/` |
+| Admin pages show live queue data and simulation charts from the real backend | Done |
+| All tests pass and the README section is written | Done |
+
 ## Laiba Riaz: bottleneck finder, follow up planner and OPD screens
 
 Laiba Riaz owns `planning/` and `frontend/pages/opd/`: the algorithms that look at the hospital as a whole, and the screens used by staff and patients.

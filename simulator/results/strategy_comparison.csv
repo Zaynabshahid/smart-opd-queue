@@ -1,0 +1,6 @@
+strategy,avg_wait,max_wait,critical_wait,left_unseen,doctor_utilization,patients_served
+fcfs,108.09,221.72,123.98,83,0.951,117
+sjf,55.98,318.61,13.83,57,0.951,143
+priority,90.27,300.73,2.44,98,0.951,102
+priority_aging,111.66,240.54,11.36,93,0.951,107
+smith,73.49,288.02,2.07,89,0.951,111
